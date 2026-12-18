@@ -7,7 +7,6 @@ import Intro from '../components/intro'
 import Layout from '../components/layout'
 import {getAllPostsForHome} from '../lib/api'
 import Posts from "../components/posts";
-import ResengoWidget from "../components/resengoWidget";
 import Blocks from "../components/blocks";
 import Footer from "../components/footer";
 import React from "react";

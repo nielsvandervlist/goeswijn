@@ -1,44 +1,24 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 
-declare global {
-    interface Window {
-      gotable: any;
-    }
-  }
-
-// Function to check if the script is loaded
-const isScriptLoaded = () => {
-    return typeof window !== 'undefined' && typeof window.gotable !== 'undefined';
-};
+const TEBI_SCRIPT_ID = 'tebi';
+const TEBI_SCRIPT_SRC = 'https://live.tebi.co/ecom/widget-manager.js';
+const TEBI_WIDGET_TOKEN =
+    '902219_3174258d91e5e94726bff291b020f7c6f58b86f3a05984cf5fc4b0a09fe38005';
 
 export default function ResengoWidget() {
-    const [scriptLoaded, setScriptLoaded] = useState(isScriptLoaded());
-
     useEffect(() => {
-        if (!scriptLoaded) {
-            const script = document.createElement('script');
-            script.type = 'text/javascript';
-            script.async = true;
-            script.src = 'https://gotable.app/restaurants/130078/reservations/new.js?locale=nl&layout=floating&variant=themed/283&position=bottom-right';
-
-            const onLoad = () => {
-                if (typeof window.gotable !== 'undefined') {
-                    setScriptLoaded(true);
-                } else {
-                    console.error('GoTable widget failed to load.');
-                }
-            };
-
-            script.addEventListener('load', onLoad);
-
-            document.body.appendChild(script);
-
-            return () => {
-                script.removeEventListener('load', onLoad);
-                document.body.removeChild(script);
-            };
+        if (document.getElementById(TEBI_SCRIPT_ID)) {
+            return;
         }
-    }, [scriptLoaded]);
 
-    return <div id="gotable-widget-container"></div>;
+        const script = document.createElement('script');
+        script.src = TEBI_SCRIPT_SRC;
+        script.id = TEBI_SCRIPT_ID;
+        script.dataset.widgetToken = TEBI_WIDGET_TOKEN;
+        script.dataset.noMinify = '1';
+
+        document.body.appendChild(script);
+    }, []);
+
+    return null;
 }

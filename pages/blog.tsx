@@ -3,7 +3,6 @@ import {GetStaticProps} from 'next'
 import Container from '../components/container'
 import Layout from '../components/layout'
 import {getBlogContent, getMenuContent} from '../lib/api'
-import ResengoWidget from "../components/resengoWidget";
 import Blocks from "../components/blocks";
 import Footer from "../components/footer";
 import React from "react";

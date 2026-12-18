@@ -4,7 +4,6 @@ import Container from '../components/container'
 import Layout from '../components/layout'
 import {getMenuContent} from '../lib/api'
 import IntroMenu from "../components/intromenu";
-import ResengoWidget from "../components/resengoWidget";
 import Blocks from "../components/blocks";
 import Footer from "../components/footer";
 import React from "react";

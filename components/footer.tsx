@@ -1,7 +1,4 @@
-import Container from './container'
-import { EXAMPLE_PATH } from '../lib/constants'
 import Blocks from "./blocks";
-import ResengoWidget from "./resengoWidget";
 
 export default function Footer() {
   return (
